@@ -4,184 +4,157 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Osievačka zeminy</title>
+  <title>Osieva��ka zeminy</title>
   <style>
-    html {
-      color: #1a1a1a;
-      background-color: #fdfdfd;
-    }
-    body {
-      margin: 0 auto;
-      max-width: 36em;
-      padding-left: 50px;
-      padding-right: 50px;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      hyphens: auto;
-      overflow-wrap: break-word;
-      text-rendering: optimizeLegibility;
-      font-kerning: normal;
-    }
-    @media (max-width: 600px) {
-      body {
-        font-size: 0.9em;
-        padding: 12px;
-      }
-      h1 {
-        font-size: 1.8em;
-      }
-    }
-    @media print {
-      html {
-        background-color: white;
-      }
-      body {
-        background-color: transparent;
-        color: black;
-        font-size: 12pt;
-      }
-      p, h2, h3 {
-        orphans: 3;
-        widows: 3;
-      }
-      h2, h3, h4 {
-        page-break-after: avoid;
-      }
-    }
-    p {
-      margin: 1em 0;
-    }
-    a {
-      color: #1a1a1a;
-    }
-    a:visited {
-      color: #1a1a1a;
-    }
-    img {
-      max-width: 100%;
-    }
-    h1, h2, h3, h4, h5, h6 {
-      margin-top: 1.4em;
-    }
-    h5, h6 {
-      font-size: 1em;
-      font-style: italic;
-    }
-    h6 {
-      font-weight: normal;
-    }
-    ol, ul {
-      padding-left: 1.7em;
-      margin-top: 1em;
-    }
-    li > ol, li > ul {
-      margin-top: 0;
-    }
-    blockquote {
-      margin: 1em 0 1em 1.7em;
-      padding-left: 1em;
-      border-left: 2px solid #e6e6e6;
-      color: #606060;
-    }
-    code {
-      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
-      font-size: 85%;
-      margin: 0;
-      hyphens: manual;
-    }
-    pre {
-      margin: 1em 0;
-      overflow: auto;
-    }
-    pre code {
-      padding: 0;
-      overflow: visible;
-      overflow-wrap: normal;
-    }
-    .sourceCode {
-     background-color: transparent;
-     overflow: visible;
-    }
-    hr {
-      background-color: #1a1a1a;
-      border: none;
-      height: 1px;
-      margin: 1em 0;
-    }
-    table {
-      margin: 1em 0;
-      border-collapse: collapse;
-      width: 100%;
-      overflow-x: auto;
-      display: block;
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-    table caption {
-      margin-bottom: 0.75em;
-    }
-    tbody {
-      margin-top: 0.5em;
-      border-top: 1px solid #1a1a1a;
-      border-bottom: 1px solid #1a1a1a;
-    }
-    th {
-      border-top: 1px solid #1a1a1a;
-      padding: 0.25em 0.5em 0.25em 0.5em;
-    }
-    td {
-      padding: 0.125em 0.5em 0.25em 0.5em;
-    }
-    header {
-      margin-bottom: 4em;
-      text-align: center;
-    }
-    #TOC li {
-      list-style: none;
-    }
-    #TOC ul {
-      padding-left: 1.3em;
-    }
-    #TOC > ul {
-      padding-left: 0;
-    }
-    #TOC a:not(:hover) {
-      text-decoration: none;
-    }
-    code{white-space: pre-wrap;}
-    span.smallcaps{font-variant: small-caps;}
-    div.columns{display: flex; gap: min(4vw, 1.5em);}
-    div.column{flex: auto; overflow-x: auto;}
-    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
-    /* The extra [class] is a hack that increases specificity enough to
-       override a similar rule in reveal.js */
-    ul.task-list[class]{list-style: none;}
-    ul.task-list li input[type="checkbox"] {
-      font-size: inherit;
-      width: 0.8em;
-      margin: 0 0.8em 0.2em -1.6em;
-      vertical-align: middle;
-    }
-    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
-  </style>
-  <style>body{font-family:system-ui,sans-serif;max-width:42rem;margin:0 auto;padding:1.5rem 1rem;line-height:1.6;color:#111;background:#fff}@media(prefers-color-scheme:dark){body{color:#e8e8e8;background:#111}a{color:#6ea8ff}}h1{line-height:1.2}</style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">html{color:#1a1a1a;background:#fdfdfd}
+body{margin:0 auto;max-width:46rem;padding:1.5rem 1rem 3rem;font-family:system-ui,sans-serif;line-height:1.6}
+h1{line-height:1.2}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid #bbb;padding:.35rem .6rem;text-align:left;vertical-align:top}
+a{color:#0b57d0}
+ul.task-list,ul:has(> li > input[type=checkbox]){list-style:none;padding-left:.5rem}
+@media(prefers-color-scheme:dark){html{color:#e8e8e8;background:#111}a{color:#6ea8ff}th,td{border-color:#555}}
+</style>
 </head>
 <body>
 <h1 id="osievačka-zeminy">Osievačka zeminy</h1>
-<p>Automatická preosievačka zeminy. Koncepčný 3D model: <a
-href="https://jasvarc.github.io/projekty/osievacka/">https://jasvarc.github.io/projekty/osievacka/</a></p>
-<h2 id="stav">Stav</h2>
+<p>Automatická preosievačka zeminy so sklonným sitom na koľajniciach,
+excentrickým pohonom a nízkym lievikom nad fúrikom.</p>
+<p><strong>Stav:</strong> koncepčný návrh v15, bez pevnostného overenia
+a bez schválených výrobných výkresov. Rieši sa pojazd sita, zvolený
+variant B2.</p>
+<h2 id="obsah-priečinka">Obsah priečinka</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Čo</th>
+<th>Kde</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Interaktívny 3D model (otáčanie, sklon sita, vibrácia, označenie
+dielov)</td>
+<td><a href="3d-model/index.html">3d-model/</a></td>
+</tr>
+<tr class="even">
+<td>Výkresová sada pojazdu sita B2, v0.2: popis, zoznam dielov, postup
+výroby, nákup</td>
+<td><a href="pojazd-sita-B2-vykresova-sada.html">pojazd-sita-B2-vykresova-sada.md</a></td>
+</tr>
+<tr class="odd">
+<td>Predpoklady výkresovej sady (čo prepísať po nákupe koliesok)</td>
+<td><a href="pojazd-sita-B2-predpoklady.html">pojazd-sita-B2-predpoklady.md</a></td>
+</tr>
+<tr class="even">
+<td>Výkres OS-01 Zostava, rez pojazdom</td>
+<td><a href="vykresy/OS-01_zostava_v0.2.svg">vykresy/OS-01_zostava_v0.2.svg</a></td>
+</tr>
+<tr class="odd">
+<td>Výkres OS-02 Zvarenec Z1, konzola kolieska</td>
+<td><a href="vykresy/OS-02_zvarenec_Z1_v0.2.svg">vykresy/OS-02_zvarenec_Z1_v0.2.svg</a></td>
+</tr>
+<tr class="even">
+<td>Výkres OS-03 Zvarenec Z2, konzola klzáka</td>
+<td><a href="vykresy/OS-03_zvarenec_Z2_v0.2.svg">vykresy/OS-03_zvarenec_Z2_v0.2.svg</a></td>
+</tr>
+<tr class="odd">
+<td>Výkres OS-04 Diely z plechu t5</td>
+<td><a href="vykresy/OS-04_diely_z_plechu_v0.2.svg">vykresy/OS-04_diely_z_plechu_v0.2.svg</a></td>
+</tr>
+<tr class="even">
+<td>Výkres OS-05 Čapy a klzák</td>
+<td><a href="vykresy/OS-05_capy_a_klzak_v0.2.svg">vykresy/OS-05_capy_a_klzak_v0.2.svg</a></td>
+</tr>
+<tr class="odd">
+<td>Interaktívny model v15, rozpis materiálu a postup montáže
+(samostatná stránka)</td>
+<td><a href="https://jasvarc.github.io/projekty/osievacka/">https://jasvarc.github.io/projekty/osievacka/</a></td>
+</tr>
+</tbody>
+</table>
+<p>Výkresy sú vo formáte A3 (420 × 297 mm), SVG, otvoria sa v
+prehliadači a dajú sa vytlačiť.</p>
+<h2 id="východiskové-parametre">Východiskové parametre</h2>
 <ul>
-<li>Rieši sa pojazd sita. Zvolený variant B2: ploché kolieska na
-naležato položených L profiloch + bočné klzáky z UHMW/PA6 namiesto
-ložiskových kladiek.</li>
-<li>Kolieska ešte nie sú kúpené, preto sú rozmery v dokumente
-predbežné.</li>
+<li>Sito 1500 × 1200 mm, referenčný sklon 20°, okraje približne 1070 a
+1580 mm nad zemou.</li>
+<li>Nastavenie sklonu kolíkmi, rozstup otvorov 33 mm. Profily L 50 × 50
+× 5 mm.</li>
+<li>Pohon: motor 400 V, 1450 ot/min, prevod i = 7,5, približne 193
+ot/min. Excenter s ojnicou, motor vpravo pri pohľade od výsypu.</li>
+<li>Pri excentricite 25 mm je teoretický zdvih pri priamom pohone 50 mm.
+Web uvádza 40 mm, pred dimenzovaním treba nastavenia zosúladiť a overiť
+skutočnú kinematiku.</li>
+<li>Vozík 1300 × 1000 × 900 mm. Spodná hrana lievika 920 mm, nominálna
+vôľa je len 20 mm.</li>
+<li>Zváranie MIG, S235JR.</li>
 </ul>
-<h2 id="obsah">Obsah</h2>
+<h2 id="rozhodnutia">Rozhodnutia</h2>
 <ul>
-<li><a
-href="pojazd-sita-B2-predpoklady.html">pojazd-sita-B2-predpoklady.html</a> –
-predpoklady výkresovej sady OS-01 až OS-05 (v0.2)</li>
+<li><strong>16. 12. 2026, pojazd sita: variant B2.</strong> Ploché
+kolieska bežia po vodorovnej polici L profilu a bočné vedenie
+zabezpečujú klzáky z UHMW/PA6 namiesto ložiskových kladiek, lebo kladky
+by trpeli na prach a nečistoty. Kolieska ešte treba kúpiť.</li>
+</ul>
+<h2 id="otvorené-otázky-a-možné-kolízie">Otvorené otázky a možné
+kolízie</h2>
+<p>Zistené pri stavbe 3D modelu. Platia, ak je model postavený správne,
+a treba ich overiť.</p>
+<ul>
+<li>Vnútorný perforovaný nosník B (N1) pri vysokej nohe: ak má byť
+naozaj vnútri koľajnice (asi ±590 mm od osi), zasahuje do priestoru sita
+(±600 mm), ktorým sito pri chode prechádza.</li>
+<li>Horný priečnik K8 (1950 mm): približne od sklonu 27° doň narážajú
+230 mm vysoké bočnice sita.</li>
+<li>Konzola motora v 3D modeli je zjednodušená, pravá koľajnica tam
+vyšla asi o 270 mm dlhšia ako 2150 mm z rozpisu.</li>
+<li>3D model má ploché koleso Ø100, výkresy OS-01 až OS-05 zatiaľ
+počítajú s predpokladom PU Ø70×40. Po nákupe koliesok to treba
+zosúladiť.</li>
+</ul>
+<h2 id="kontrolný-zoznam-pred-výrobou">Kontrolný zoznam pred
+výrobou</h2>
+<ul class="task-list">
+<li><label><input type="checkbox" checked></input>Overiť kóty z
+originálnych výkresov: rám, stojky, koľajnice, uloženie pohonu a
+výsyp.</label></li>
+<li><label><input type="checkbox" checked></input>Zmerať reálny vozík a
+fúrik, preveriť vôľu pod lievikom a priestor pri vjazde.</label></li>
+<li><label><input type="checkbox"></input>Určiť veľkosť oka, očakávanú dávku a
+hmotnosť pohyblivej časti.</label></li>
+<li><label><input type="checkbox"></input>Overiť zdvih, sily v ojnici, ložiská
+a tuhosť rámu pri cyklickom zaťažení.</label></li>
+<li><label><input type="checkbox"></input>Doriešiť bočné vedenie sita, istenie
+kolíkov a kryty pohonu a miest privretia.</label></li>
+<li><label><input type="checkbox"></input>Aktualizovať CAD, overiť import STEP
+a pripraviť revíziu výkresov a kusovníka.</label></li>
+<li><label><input type="checkbox"></input>Pred skúškou so zeminou vykonať
+kontrolu a skúšku naprázdno s namontovanými krytmi.</label></li>
+</ul>
+<h2 id="poznámky">Poznámky</h2>
+<ul>
+<li>Koncepčný STEP AP214 a STL boli vytvorené v konverzácii, v
+repozitári nie sú. STEP je zjednodušený, import v CAD nebol
+overený.</li>
+<li>Model nemá pevnostný výpočet.</li>
+<li>Poznámky k projektu sa vedú aj v Notione, na stránke „Osievačka
+zeminy“.</li>
 </ul>
 </body>
 </html>

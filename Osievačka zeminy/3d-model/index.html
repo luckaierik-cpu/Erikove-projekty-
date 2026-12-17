@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Osievačka zeminy 3D</title>
+<meta name="claude:search" content="Interaktívny 3D model automatickej preosievačky zeminy so sklonným sitom na koľajniciach, lievikom nad vozíkom a pohonom cez excenter a ojnicu. Modelom sa dá otáčať, približovať, meniť sklon sita a spustiť vibráciu; ťuknutím na diel sa zobrazí jeho označenie z rozpisu materiálu. Vyzerá ako jednoduchý CAD prehliadač s oceľovým rámom, oranžovými pohyblivými časťami a ovládacím panelom.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eceee8,#14171a);--panel:light-dark(#ffffff,#1d2125);--ink:light-dark(#16191c,#eef0ea);--mute:light-dark(#5a6168,#a3aab0);--line:light-dark(#d5d8d1,#2e343a);--acc:#d9731a;--sky:light-dark(#dfe4e6,#1b2026)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Archivo,system-ui,sans-serif;overflow-x:clip;display:flex;flex-direction:column;min-height:100dvh}
+button,select,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{padding:14px 16px 10px;max-width:1240px;width:100%;margin:0 auto}
+h1{font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}
+header p{margin:0;color:var(--mute);font-size:15px}
+header b{color:var(--acc);font-weight:600}
+</style>
+<header>
+<h1>Osievačka zeminy v 3D</h1>
+<p><b>Pojazd B2</b> · ploché kolieska na L profiloch a bočné klzáky z UHMW. Ťahaj prstom na otáčanie, dvoma prstami približuj, ťukni na diel.</p>
+</header>
+
+<style>
+#view{position:relative;flex:1 1 auto;min-height:56vh;background:var(--sky);touch-action:none;overflow:hidden}
+#view canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.chip{position:absolute;left:12px;right:12px;max-width:560px;padding:8px 12px;border-radius:10px;font-size:14px;line-height:1.35;pointer-events:none}
+#info{top:12px;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line)}
+#info strong{color:var(--acc)}
+#warn{bottom:12px;background:#b8322a;color:#fff;display:none;font-weight:600}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute)}
+</style>
+<main id="view">
+<div id="load">Načítavam 3D model…</div>
+<div class="chip" id="info">Ťukni na ľubovoľný diel a zobrazí sa jeho označenie z rozpisu.</div>
+<div class="chip" id="warn"></div>
+</main>
+
+<style>
+.panel{background:var(--panel);border-top:1px solid var(--line);padding:12px 16px 16px}
+.in{max-width:1240px;margin:0 auto;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.in{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1fr)}}
+.views{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.views button,.tg{flex:none;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.views button:active,.tg:active{transform:translateY(1px)}
+.tg[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.row{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.6em;align-items:center;gap:10px;min-height:44px}
+.row label{font-size:15px;color:var(--mute)}
+.row output{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;accent-color:var(--acc);margin:0}
+.tgs{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.stats span b{color:var(--ink);font-size:17px;font-variant-numeric:tabular-nums}
+.note{font-size:13px;color:var(--mute);margin:0}
+</style>
+<section class="panel">
+<div class="in">
+<div>
+<div class="views" id="views"></div>
+</div>
+<div>
+<div class="row"><label for="tilt">Sklon sita</label><input type="range" id="tilt" min="10" max="30" step="0.5" value="20"><output id="tiltO">20°</output></div>
+<div class="row"><label for="speed">Rýchlosť</label><input type="range" id="speed" min="1" max="100" step="1" value="8"><output id="speedO">8 %</output></div>
+</div>
+<div>
+<div class="tgs">
+<button class="tg" id="play" aria-pressed="true">Vibrácia</button>
+<button class="tg" id="cart" aria-pressed="true">Vozík a fúrik</button>
+<button class="tg" id="guard" aria-pressed="false">Kryt excentra</button>
+</div>
+<div class="stats" style="margin-top:10px">
+<span><b>193</b> ot/min</span><span><b>50</b> mm zdvih</span><span><b id="lo">107</b> cm dolný okraj</span><span><b id="hi">158</b> cm horný okraj</span>
+</div>
+</div>
+<p class="note">Rozmery podľa koncepčného modelu v15 (mm). Konzola motora a niektoré spoje sú zjednodušené, slúžia na predstavu, nie ako výrobný výkres.</p>
+</div>
+</section>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const view=$('view');
+const R=new THREE.WebGLRenderer({antialias:true});
+R.setPixelRatio(Math.min(devicePixelRatio,2));
+R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+R.outputEncoding=THREE.sRGBEncoding;
+view.appendChild(R.domElement);$('load').remove();
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(38,1,20,60000);
+const ctl=new THREE.OrbitControls(cam,R.domElement);
+ctl.enableDamping=true;ctl.dampingFactor=.08;ctl.maxPolarAngle=Math.PI*.495;ctl.minDistance=500;ctl.maxDistance=14000;
+scene.add(new THREE.HemisphereLight(0xffffff,0x8a7d6a,.8));
+const sun=new THREE.DirectionalLight(0xffffff,.85);sun.position.set(2600,5200,3400);sun.castShadow=true;
+sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-3200,right:3200,top:3200,bottom:-3200,near:100,far:14000});sun.shadow.bias=-.0004;scene.add(sun);
+const fill=new THREE.DirectionalLight(0xffffff,.25);fill.position.set(-3000,1500,-2500);scene.add(fill);
+
+const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,metalness:.35,roughness:.6},o));
+const mat={frame:M(0x3d4651),move:M(0xd9731a,{roughness:.5}),sheet:M(0xb7bcc2,{metalness:.55,roughness:.42,side:THREE.DoubleSide}),rub:M(0x1e1e1e,{metalness:0,roughness:.95}),
+wheel:M(0x262626,{metalness:0,roughness:.8}),hub:M(0x9ea4aa,{metalness:.7,roughness:.35}),uhmw:M(0xf6f5ee,{metalness:0,roughness:.45}),motor:M(0x2f5d8a,{roughness:.45}),
+gear:M(0x8f989f,{metalness:.5,roughness:.4}),pin:M(0xd0d3d6,{metalness:.85,roughness:.25}),cart:M(0x55703a),barrow:M(0xb8322a,{roughness:.5}),
+guard:M(0xf2b01e,{transparent:true,opacity:.35,depthWrite:false,side:THREE.DoubleSide}),hole:M(0x0c0c0c,{metalness:0}),ground:M(0xc9c4b8,{metalness:0,roughness:1})};
+const hi=M(0x2ad1ff,{emissive:0x0a6f8a,emissiveIntensity:.6});
+
+const cv=document.createElement('canvas');cv.width=cv.height=32;const g2=cv.getContext('2d');g2.strokeStyle='#fff';g2.lineWidth=4;g2.strokeRect(0,0,32,32);
+const tex=new THREE.CanvasTexture(cv);tex.wrapS=tex.wrapT=THREE.RepeatWrapping;tex.repeat.set(1490/20,1190/20);tex.anisotropy=4;
+const meshMat=M(0xc9ced2,{map:tex,transparent:true,alphaTest:.35,side:THREE.DoubleSide,metalness:.7,roughness:.35});
+
+const mk=(p,geo,m,x,y,z,n)=>{const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);o.castShadow=o.receiveShadow=true;o.userData.n=n;p.add(o);return o};
+const B=(p,w,h,d,m,x,y,z,n)=>mk(p,new THREE.BoxGeometry(w,h,d),m,x,y,z,n);
+const Lx=(p,x1,x2,y,z,sy,sz,m,n)=>{const l=Math.abs(x2-x1),c=(x1+x2)/2;B(p,l,50,5,m,c,y+sy*25,z+sz*2.5,n);B(p,l,5,50,m,c,y+sy*2.5,z+sz*25,n)};
+const Ly=(p,x,y1,y2,z,sx,sz,m,n)=>{const l=y2-y1,c=(y1+y2)/2;B(p,50,l,5,m,x+sx*25,c,z+sz*2.5,n);B(p,5,l,50,m,x+sx*2.5,c,z+sz*25,n)};
+const Lz=(p,x,y,z1,z2,sx,sy,m,n)=>{const l=Math.abs(z2-z1),c=(z1+z2)/2;B(p,5,50,l,m,x+sx*2.5,y+sy*25,c,n);B(p,50,5,l,m,x+sx*25,y+sy*2.5,c,n)};
+const X=new THREE.Vector3(1,0,0);
+const bar=(p,a,b,s,m,n)=>{const A=new THREE.Vector3(...a),Bv=new THREE.Vector3(...b),d=Bv.clone().sub(A),o=mk(p,new THREE.BoxGeometry(d.length(),s,s),m,0,0,0,n);o.position.copy(A).add(Bv).multiplyScalar(.5);o.quaternion.setFromUnitVectors(X,d.normalize());return o};
+const cylZ=(p,r,h,m,x,y,z,n,seg=28)=>{const o=mk(p,new THREE.CylinderGeometry(r,r,h,seg),m,x,y,z,n);o.rotation.x=Math.PI/2;return o};
+const cylX=(p,r,h,m,x,y,z,n,seg=28)=>{const o=mk(p,new THREE.CylinderGeometry(r,r,h,seg),m,x,y,z,n);o.rotation.z=Math.PI/2;return o};
+const poly=(p,pts,quads,m,n)=>{const g=new THREE.BufferGeometry(),v=[];quads.forEach(q=>{const[a,b,c,d]=q.map(i=>pts[i]);v.push(...a,...b,...c,...a,...c,...d)});g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.computeVertexNormals();return mk(p,g,m,0,0,0,n)};
+
+const gr=mk(scene,new THREE.PlaneGeometry(14000,14000),mat.ground,0,0,0,'');gr.rotation.x=-Math.PI/2;gr.castShadow=false;
+const grid=new THREE.GridHelper(10000,20,0x8a8579,0xa39e92);grid.position.y=1;grid.material.opacity=.35;grid.material.transparent=true;scene.add(grid);
+
+/* ---- pevný rám ---- */
+const F=new THREE.Group();scene.add(F);
+const N={K1:'K1 · Vysoká noha (strana vjazdu), L 50×50×5, 2000',K2:'K2 · Nízka noha (strana výsypu), L 50×50×5, 1000',K3a:'K3a · Pozdĺžny nosník spodný, L 50×50×5, 1440',K3b:'K3b · Pozdĺžny nosník horný, L 50×50×5, 1440',
+K4:'K4 · Priečnik pri výsype, L 50×50×5, 1440',K6:'K6 · Pätková platňa 120×120×8',K8:'K8 · Horný priečnik, L 50×50×5, 1440 (nesie kladkostroj)',K9:'K9 · Kolenová vzpera, L 50×50×5, 616',
+L1:'L1 · Horný rám lievika, L 50×50×5, 1160 × 1480',L2:'L2 · Spojka lievika k rámu, L 50×50×5',L3:'L3 · Steny lievika, plech 2 mm',L4:'L4 · Gumené tesnenie 5 × 100 mm',
+V1:'V1 · Pravá koľajnica (strana motora), L 50×50×5, s predĺžením pod motor',V2:'V2 · Ľavá koľajnica, L 50×50×5, 1550',V3:'V3 · Priečny spoj koľajníc, L 50×50×5, 1280',V4:'V4 · Ploché koleso Ø100 (variant B2)',V5:'V5 · Čap kolesa Ø20 × 60',
+UH:'B2 · Bočný klzák UHMW/PA6 namiesto ložiskovej kladky',V7:'V7 · Čap kĺbu koľajnice Ø20 × 140',V8:'V8 · Konzola čapu, L 50×50×5, 150',
+N1A:'N1 · Perforovaný nosník A (zvonku), plochá 50×8, 700, otvory Ø17 po 33 mm',N1B:'N1 · Perforovaný nosník B (zvnútra), plochá 50×8, 700',N2:'N2 · Mostík nosníkov, plochá 50×8',N3:'N3 · Kolík Ø16 × 120 s R-klipom (spodný nesie, horný zaisťuje)',
+S1:'S1 · Obvodový rám sita, L 50×50×5, 1500 × 1200',S2:'S2 · Priečna výstuha pod pletivom, plochá 40×5',S3:'S3 · Pozdĺžna výstuha, plochá 40×5, 1490',S4:'S4 · Pletivo, drôt 2 mm, oko 20 mm',S6:'S6 · Bočnice a zadná stena sita, plech 2 mm, výška 230',
+S7:'S7 · Dno výsypu sute, plech 2 mm (1100 → 650)',S10:'S10 · Bočná stena výsypu, plech 2 mm',S8:'S8 · Konzola ojnice, L 50×50×5, 300',
+M1:'M1 · Rameno výstuže motora, L 50×50×5',M3:'M3 · Doska pod motor, plech 8 mm, 300×200',P1:'P1 · Motor 0,75 kW, 400 V, 1450 ot/min',P2:'P2 · Šneková prevodovka NMRV 063, i = 7,5',P3:'P3 · Excentrický kotúč Ø120 × 20',P5:'P5 · Excentrický čap M12',P6:'P6 · Ojnica, plochá 40×8, 570 medzi osami',M5:'M5 · Kryt excentra a ojnice, plech 1,5 mm',
+VZ:'Vozík 1300 × 1000 × 900 (pod lievikom)',FU:'Fúrik, korba cca 800 × 600'};
+[1,-1].forEach(s=>{
+ Ly(F,-725,8,2000,s*725,1,-s,mat.frame,N.K1);Ly(F,725,8,1000,s*725,-1,-s,mat.frame,N.K2);
+ B(F,120,8,120,mat.frame,-700,4,s*700,N.K6);B(F,120,8,120,mat.frame,700,4,s*700,N.K6);
+ Lx(F,-675,675,95,s*725,1,-s,mat.frame,N.K3a);Lx(F,-675,675,825,s*725,1,-s,mat.frame,N.K3b);
+ bar(F,[-680,825-420,s*705],[-680+420,825,s*705],42,mat.frame,N.K9);bar(F,[680,145+420,s*705],[680-420,145,s*705],42,mat.frame,N.K9);
+ B(F,150,120,8,mat.frame,640,980,s*671,N.V8);cylZ(F,10,80,mat.pin,590,980,s*655,N.V7,16);
+ // nastavenie sklonu
+ B(F,50,700,8,mat.frame,-700,1450,s*653,N.N1A);B(F,50,700,8,mat.frame,-700,1450,s*589,N.N1B);B(F,50,8,72,mat.frame,-700,1096,s*621,N.N2);
+ B(F,50,40,14,mat.frame,-700,1150,s*666,N.N2);B(F,50,40,14,mat.frame,-700,1750,s*666,N.N2);
+ const hg=new THREE.CylinderGeometry(8.5,8.5,10,12);
+ for(let i=0;i<20;i++){const y=1120+i*33;[s*657.5,s*584.5].forEach(z=>{const h=mk(F,hg,mat.hole,-700,y,z,N.N1A);h.rotation.x=Math.PI/2;h.castShadow=false})}
+ // lievik
+ Lx(F,-1060,420,970,s*580,1,-s,mat.frame,N.L1);
+ bar(F,[-700,995,s*580],[-700,995,s*680],44,mat.frame,N.L2);bar(F,[380,972,s*580],[380,872,s*690],40,mat.frame,N.L2);
+});
+Lz(F,725,155,-675,675,-1,1,mat.frame,N.K4);Lz(F,725,765,-675,675,-1,1,mat.frame,N.K4);Lz(F,-725,1925,-675,675,1,1,mat.frame,N.K8);
+Lz(F,-1060,970,-580,580,1,1,mat.frame,N.L1);Lz(F,420,970,-580,580,-1,1,mat.frame,N.L1);
+poly(F,[[-1010,975,-530],[370,975,-530],[370,975,530],[-1010,975,530],[-1010,920,-430],[170,920,-430],[170,920,430],[-1010,920,430]],
+ [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7]],mat.sheet,N.L3);
+B(F,1180,70,5,mat.rub,-420,885,430,N.L4);B(F,1180,70,5,mat.rub,-420,885,-430,N.L4);B(F,5,70,860,mat.rub,-1010,885,0,N.L4);B(F,5,70,860,mat.rub,170,885,0,N.L4);
+const pins=[1,-1].map(s=>[0,1].map(()=>cylZ(F,8,100,mat.pin,-700,0,s*621,N.N3,16)));
+
+/* ---- naklápacie koľajnice ---- */
+const T=new THREE.Group();T.position.set(590,980,0);scene.add(T);
+Lx(T,60,-1490,0,645,1,-1,mat.move,N.V2);Lx(T,60,-2420,0,-645,1,1,mat.move,N.V1);
+Lz(T,85,0,-595,595,-1,-1,mat.move,N.V3);Lz(T,-1175,0,-595,595,-1,-1,mat.move,N.V3);
+Lz(T,-2140,0,-905,-645,-1,1,mat.move,N.M1);Lz(T,-2390,0,-905,-645,1,1,mat.move,N.M1);
+B(T,300,8,230,mat.frame,-2265,54,-785,N.M3);
+B(T,110,110,100,mat.gear,-2170,113,-800,N.P2);cylZ(T,12.5,70,mat.pin,-2170,115,-765,N.P2,16);
+cylX(T,62,230,mat.motor,-2345,120,-800,N.P1);cylX(T,66,12,mat.motor,-2236,120,-800,N.P1);cylX(T,58,30,mat.gear,-2475,120,-800,N.P1);
+B(T,40,46,30,mat.motor,-2330,190,-800,N.P1);
+const disk=new THREE.Group();disk.position.set(-2170,115,-740);T.add(disk);
+cylZ(disk,60,20,mat.gear,0,0,0,N.P3,36);B(disk,70,13,22,mat.hole,30,0,0,N.P3);
+const epin=cylZ(disk,7,40,mat.pin,25,0,10,N.P5,12);
+const rod=new THREE.Group();T.add(rod);B(rod,610,40,8,mat.move,0,0,0,N.P6);
+const guard=B(T,380,300,120,mat.guard,-2120,135,-745,N.M5);guard.castShadow=false;guard.visible=false;
+
+/* ---- sito ---- */
+const S=new THREE.Group();T.add(S);
+[1,-1].forEach(s=>{
+ Lx(S,-175,-1675,30,s*600,1,-s,mat.move,N.S1);
+ B(S,1500,230,2,mat.sheet,-925,145,s*603,N.S6);
+ [-700,-1250].forEach(x=>{B(S,80,30,12,mat.uhmw,x,28,s*633.5,N.UH);B(S,80,6,30,mat.move,x,46,s*613,N.UH)});
+});
+Lz(S,-1675,30,-550,550,1,1,mat.move,N.S1);B(S,6,40,1190,mat.move,-178,15,0,N.S1);
+B(S,2,230,1206,mat.sheet,-1677,145,0,N.S6);
+[-575,-945,-1325].forEach(x=>B(S,5,40,1190,mat.move,x,15,0,N.S2));B(S,1490,40,5,mat.move,-925,15,0,N.S3);
+const mesh=mk(S,new THREE.PlaneGeometry(1490,1190),meshMat,-925,37,0,N.S4);mesh.rotation.x=-Math.PI/2;
+const wheels=[];
+[-275,-1475].forEach(x=>[1,-1].forEach(s=>{
+ const w=new THREE.Group();w.position.set(x,55,s*625);S.add(w);
+ cylZ(w,50,30,mat.wheel,0,0,0,N.V4,32);cylZ(w,22,32,mat.hub,0,0,0,N.V4,20);B(w,70,8,33,mat.hub,0,0,0,N.V4);
+ cylZ(S,10,50,mat.pin,x,55,s*622,N.V5,12);wheels.push(w)}));
+B(S,50,50,130,mat.move,-1600,115,-665,N.S8);cylZ(S,8,30,mat.pin,-1600,115,-722,N.S8,12);
+const C=new THREE.Group();C.position.set(-175,35,0);C.rotation.z=-28*Math.PI/180;S.add(C);
+poly(C,[[0,0,-550],[0,0,550],[532,0,325],[532,0,-325]],[[0,1,2,3]],mat.sheet,N.S7);
+[1,-1].forEach(s=>poly(C,[[0,0,s*550],[532,0,s*325],[532,155,s*325],[0,155,s*550]],[[0,1,2,3]],mat.sheet,N.S10));
+
+/* ---- vozík a fúrik ---- */
+const V=new THREE.Group();scene.add(V);
+B(V,1300,8,1000,mat.cart,-460,504,0,N.VZ);[1,-1].forEach(s=>{B(V,1300,400,6,mat.cart,-460,700,s*497,N.VZ);B(V,1500,80,60,mat.frame,-500,460,s*300,N.VZ);
+ const w=cylZ(V,300,160,mat.wheel,-460,300,s*420,N.VZ,32);cylZ(V,110,166,mat.hub,-460,300,s*420,N.VZ,20)});
+B(V,6,400,1000,mat.cart,-1107,700,0,N.VZ);B(V,6,400,1000,mat.cart,187,700,0,N.VZ);
+bar(V,[-1250,460,-280],[-1900,440,0],60,mat.frame,N.VZ);bar(V,[-1250,460,280],[-1900,440,0],60,mat.frame,N.VZ);
+poly(V,[[800,560,-390],[1320,560,-390],[1320,560,390],[800,560,390],[880,350,-300],[1240,350,-300],[1240,350,300],[880,350,300]],
+ [[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]],M(0xb8322a,{roughness:.5,side:THREE.DoubleSide}),N.FU);
+cylZ(V,180,80,mat.wheel,1060,180,-560,N.FU,28);cylZ(V,40,90,mat.hub,1060,180,-560,N.FU,16);
+[960,1160].forEach(x=>{bar(V,[x,180,-560],[x,420,-200],30,mat.frame,N.FU);bar(V,[x,420,-380],[x,560,1100],30,mat.frame,N.FU);bar(V,[x,350,250],[x,0,330],30,mat.frame,N.FU)});
+
+/* ---- stav a pohyb ---- */
+const st={th:20,sp:8,play:true,cart:true,guard:false};
+let phi=0,camT=null;
+const rad=d=>d*Math.PI/180;
+function setTilt(){
+ const t=rad(st.th),c=Math.cos(t),s=Math.sin(t);T.rotation.z=-t;
+ const yb=980+1290*Math.tan(t);
+ pins.forEach(p=>{p[0].position.y=yb-8;p[1].position.y=yb+50/c+8});
+ $('tiltO').value=(+st.th).toLocaleString('sk')+'°';
+ $('lo').textContent=Math.round((980+175*s+30*c)/10);$('hi').textContent=Math.round((980+1675*s+30*c+230*c*0)/10);
+ const yTop=980+(1290/c)*s+260*c,w=$('warn');
+ if(yTop>1920){w.style.display='block';w.textContent='Pozor: pri sklone '+(+st.th).toLocaleString('sk')+'° naráža horná hrana bočníc sita (cca '+Math.round(yTop)+' mm) na horný priečnik K8 (1925 mm).'}else w.style.display='none';
+}
+function drive(){
+ const e=25,px=-2170+e*Math.cos(phi),py=115+e*Math.sin(phi);
+ const bx=px+Math.sqrt(570*570-(py-115)**2),dx=bx-(-1600);
+ S.position.x=dx;disk.rotation.z=phi;
+ rod.position.set((px+bx)/2,(py+115)/2,-722);rod.rotation.z=Math.atan2(115-py,bx-px);
+ wheels.forEach(w=>w.rotation.z=-dx/50);
+}
+function sync(){
+ $('speed').value=st.sp;$('speedO').value=st.sp+' %';$('tilt').value=st.th;
+ ['play','cart','guard'].forEach(k=>$(k).setAttribute('aria-pressed',st[k]));
+ V.visible=st.cart;guard.visible=st.guard;setTilt();drive();
+ window.claude?.hot?.snapshot?.(()=>st);
+}
+$('tilt').oninput=e=>{st.th=+e.target.value;sync()};
+$('speed').oninput=e=>{st.sp=+e.target.value;sync()};
+['play','cart','guard'].forEach(k=>$(k).onclick=()=>{st[k]=!st[k];sync()});
+
+const views=[['Celok',[3300,2500,3100],[-250,950,0]],['Zo vjazdu',[-4600,1700,250],[-200,1000,0]],['Z výsypu',[4300,1500,-300],[0,1000,0]],['Bok ľavý',[-150,1350,5200],[-250,1000,0]],
+['Bok s motorom',[-300,1500,-5200],[-300,1050,0]],['Zhora',[-200,6800,1],[-200,900,0]],['Pojazd B2',[-150,1700,-1650],[-450,1500,-560]],['Pohon',[-900,2300,-2100],[-1450,1750,-760]]];
+$('views').innerHTML=views.map((v,i)=>`<button data-i="${i}">${v[0]}</button>`).join('');
+$('views').onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=views[+b.dataset.i];camT={p:new THREE.Vector3(...v[1]),t:new THREE.Vector3(...v[2]),k:0,p0:cam.position.clone(),t0:ctl.target.clone()}};
+cam.position.set(...views[0][1]);ctl.target.set(...views[0][2]);
+
+// ťuknutie na diel
+const ray=new THREE.Raycaster(),pt=new THREE.Vector2();let down=null,sel=null;
+R.domElement.addEventListener('pointerdown',e=>down=[e.clientX,e.clientY]);
+R.domElement.addEventListener('pointerup',e=>{
+ if(!down||Math.hypot(e.clientX-down[0],e.clientY-down[1])>6)return;
+ const r=R.domElement.getBoundingClientRect();pt.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+ ray.setFromCamera(pt,cam);
+ const hit=ray.intersectObjects(scene.children,true).find(h=>h.object.visible&&h.object.userData.n&&h.object.parent.visible!==false);
+ if(sel){sel.o.material=sel.m;sel=null}
+ const info=$('info');info.textContent='';
+ if(hit){sel={o:hit.object,m:hit.object.material};hit.object.material=hi;const[code,...rest]=hit.object.userData.n.split(' · ');
+  const s1=document.createElement('strong');s1.textContent=code;info.append(s1,' · '+rest.join(' · '))}
+ else info.textContent='Ťukni na ľubovoľný diel a zobrazí sa jeho označenie z rozpisu.';
+});
+
+function bg(){scene.background=new THREE.Color(getComputedStyle(view).backgroundColor)}
+new MutationObserver(bg).observe(document.documentElement,{attributes:true});matchMedia('(prefers-color-scheme: dark)').addEventListener('change',bg);bg();
+const ro=new ResizeObserver(()=>{const w=view.clientWidth,h=view.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()});ro.observe(view);
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let last=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(st.play&&!reduce){phi+=dt*2*Math.PI*193/60*st.sp/100;drive()}
+ if(camT){camT.k=Math.min(1,camT.k+dt*1.8);const q=camT.k<.5?2*camT.k*camT.k:1-(-2*camT.k+2)**2/2;cam.position.lerpVectors(camT.p0,camT.p,q);ctl.target.lerpVectors(camT.t0,camT.t,q);if(camT.k>=1)camT=null}
+ ctl.update();R.render(scene,cam);requestAnimationFrame(loop);
+}
+const start=d=>{Object.assign(st,d||{});sync();requestAnimationFrame(loop)};
+window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>

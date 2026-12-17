@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="sk" xml:lang="sk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Pojazd sita B2: v��kresov�� sada v0.2</title>
+  <style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+.display.math{display: block; text-align: center; margin: 0.5rem auto;}
+</style>
+  <style type="text/css">html{color:#1a1a1a;background:#fdfdfd}
+body{margin:0 auto;max-width:46rem;padding:1.5rem 1rem 3rem;font-family:system-ui,sans-serif;line-height:1.6}
+h1{line-height:1.2}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid #bbb;padding:.35rem .6rem;text-align:left;vertical-align:top}
+a{color:#0b57d0}
+ul.task-list,ul:has(> li > input[type=checkbox]){list-style:none;padding-left:.5rem}
+@media(prefers-color-scheme:dark){html{color:#e8e8e8;background:#111}a{color:#6ea8ff}th,td{border-color:#555}}
+</style>
+</head>
+<body>
+<h1 id="pojazd-sita-b2-výkresová-sada-v02">Pojazd sita B2: výkresová
+sada v0.2</h1>
+<p>Výrobné výkresy pojazdu sita, variant B2: ploché PU kolieska na L
+profiloch 50×50×5 položených naležato, protizdvih pod okrajom lišty a
+bočné vedenie klzákmi z UHMW-PE bez ložiskových kladiek. Výkresová sada
+v0.2 z 16. 12. 2026, 5 listov A3. Návrh nemá pevnostný výpočet a
+kolieska sú zatiaľ predpoklad.</p>
+<h2 id="výkresy">Výkresy</h2>
+<ol type="1">
+<li><a href="vykresy/OS-01_zostava_v0.2.svg">OS-01 Zostava, rez
+pojazdom</a></li>
+<li><a href="vykresy/OS-02_zvarenec_Z1_v0.2.svg">OS-02 Zvarenec Z1:
+konzola kolieska (poz. 1, 2, 6, 7, 8)</a></li>
+<li><a href="vykresy/OS-03_zvarenec_Z2_v0.2.svg">OS-03 Zvarenec Z2:
+konzola klzáka (poz. 11, 12)</a></li>
+<li><a href="vykresy/OS-04_diely_z_plechu_v0.2.svg">OS-04 Diely z plechu
+t5 (poz. 1, 2, 6, 7, 8, 11, 12)</a></li>
+<li><a href="vykresy/OS-05_capy_a_klzak_v0.2.svg">OS-05 Čapy a klzák
+(poz. 3, 9, 13)</a></li>
+</ol>
+<h2 id="predpoklady-upraviť-po-nákupe-koliesok">Predpoklady (upraviť po
+nákupe koliesok)</h2>
+<ul>
+<li>Hlavné kolieska: PU Ø70×40, ložisko 6204 2RS (otvor Ø20). Os je 35
+mm nad lištou, medzera vo vidlici 42 mm, čap Ø20×60.</li>
+<li>Protizdvih: PU Ø45×25, ložisko 6202 2RS (otvor Ø15), čap Ø15×44,
+vôľa 1 mm pod lištou.</li>
+<li>Klzák: UHMW-PE 20×30×40, vôľa k lište 0,5 mm, nastavuje sa oválnymi
+otvormi 6,5×12.</li>
+<li>Rám sita je 95 mm nad lištou. Rozchod líšt, rázvor koliesok a dĺžka
+líšt podľa 3D modelu.</li>
+<li>Zváranie MIG (G3Si1), S235JR, kútové zvary a3, k rámu sita a4.
+Netolerované rozmery ISO 2768-m.</li>
+</ul>
+<p>Podrobnejší zoznam predpokladov: <a href="pojazd-sita-B2-predpoklady.html">pojazd-sita-B2-predpoklady.md</a>.</p>
+<h2 id="zmeny-oproti-v01">Zmeny oproti v0.1</h2>
+<ul>
+<li>Čap protizdvihu Ø15×44 (pri dĺžke 40 nebolo miesto na drážky pre
+poistné krúžky).</li>
+<li>Rameno 7 je 48 mm a doska 1 je priložená k platni 6 (v0.1 mala 2 mm
+medzeru).</li>
+<li>Uloženie čapov h9/H11. Čapy z kalibrovanej tyče C45, otvory sa
+vŕtajú až po zváraní spolu cez oba plechy.</li>
+</ul>
+<h2 id="postup-výroby">Postup výroby</h2>
+<ol type="1">
+<li>Narezať plechy podľa OS-04 (spolu 0,12 m², asi 4,7 kg).</li>
+<li>Zvarence Z1 stehovať s rozperami 42,0 a 27,0 mm, zvariť a3, potom
+vŕtať Ø20 H11 a Ø15 H11 spolu cez oba plechy.</li>
+<li>Zvarence Z2: rameno kolmo na platňu (±0,5°), oválne otvory pred
+zváraním.</li>
+<li>Sústružiť čapy a vyrobiť klzáky podľa OS-05.</li>
+<li>Konzoly ustaviť na lištách v prípravku (fólia 0,5 mm pri klzákoch) a
+až potom privariť k rámu sita. Kolieska montovať po vychladnutí.</li>
+</ol>
+<h2 id="zoznam-dielov-4-miesta-s-kolieskom">Zoznam dielov (4 miesta s
+kolieskom)</h2>
+<table>
+<thead>
+<tr class="header">
+<th>Poz.</th>
+<th>Názov</th>
+<th>Rozmer / materiál</th>
+<th>Ks</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td>Doska základná</td>
+<td>5×60×50, S235</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td>Plech vidlice</td>
+<td>5×50×75, S235</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td>Čap hlavný</td>
+<td>Ø20×60, C45 h9</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td>Poistný krúžok DIN 471</td>
+<td>Ø20 (8 ks) a Ø15 (8 ks)</td>
+<td>16</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td>Kolieso hlavné (kúpiť)</td>
+<td>PU Ø70×40, 6204 2RS</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td>Vonkajšia platňa</td>
+<td>5×50×157, S235</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td>Rameno protizdvihu</td>
+<td>5×50×48, S235</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>8</td>
+<td>Ucho protizdvihu</td>
+<td>5×30×47, S235, otvor Ø15 H11</td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>9</td>
+<td>Čap protizdvihu</td>
+<td>Ø15×44, C45 h9</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>10</td>
+<td>Kolieso protizdvihu (kúpiť)</td>
+<td>PU Ø45×25, 6202 2RS</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>11</td>
+<td>Závesná platňa klzáka</td>
+<td>5×50×105, S235</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>12</td>
+<td>Rameno klzáka</td>
+<td>5×40×30, 2 oválne otvory 6,5×12</td>
+<td>4</td>
+</tr>
+<tr class="odd">
+<td>13</td>
+<td>Klzák UHMW-PE</td>
+<td>20×30×40, 2× Ø6,5 so zahĺbením Ø12</td>
+<td>4</td>
+</tr>
+<tr class="even">
+<td>14</td>
+<td>Skrutka M6×40 so zápustnou hlavou DIN 7991 + matica DIN 934</td>
+<td></td>
+<td>8</td>
+</tr>
+<tr class="odd">
+<td>15</td>
+<td>Lišta L 50×50×5</td>
+<td>dĺžka podľa modelu</td>
+<td>2</td>
+</tr>
+</tbody>
+</table>
+<h2 id="nakúpiť">Nakúpiť</h2>
+<ul class="task-list">
+<li><label><input type="checkbox"></input>4× hlavné PU kolieska Ø60–80, šírka
+do 40 mm, ložisko 6204 2RS</label></li>
+<li><label><input type="checkbox"></input>4× PU kolieska protizdvihu Ø40–50,
+ložisko 6202 2RS</label></li>
+<li><label><input type="checkbox"></input>Kalibrovaná tyč C45 h9 Ø20 (4×60 mm)
+a Ø15 (4×44 mm)</label></li>
+<li><label><input type="checkbox"></input>Poistné krúžky DIN 471 Ø20 (8) a Ø15
+(8), podložky</label></li>
+<li><label><input type="checkbox"></input>Doska UHMW-PE 20 mm, aspoň 100×100
+mm</label></li>
+<li><label><input type="checkbox"></input>8× M6×40 DIN 7991 +
+matice</label></li>
+<li><label><input type="checkbox"></input>Plech 5 mm S235, cca 0,25 m² (alebo
+pásovina 50×5 a 30×5)</label></li>
+<li><label><input type="checkbox"></input>L 50×50×5 na lišty + 10
+%</label></li>
+<li><label><input type="checkbox"></input>Drôt MIG G3Si1, náter</label></li>
+</ul>
+<h2 id="ďalší-krok">Ďalší krok</h2>
+<p>Po kúpe koliesok zapísať priemer, šírku a ložisko. Potom sa upraví
+vidlica, čapy a ušká a vyjde sada v0.3.</p>
+</body>
+</html>

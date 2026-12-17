@@ -1,0 +1,8 @@
+html{color:#1a1a1a;background:#fdfdfd}
+body{margin:0 auto;max-width:46rem;padding:1.5rem 1rem 3rem;font-family:system-ui,sans-serif;line-height:1.6}
+h1{line-height:1.2}
+table{border-collapse:collapse;display:block;overflow-x:auto}
+th,td{border:1px solid #bbb;padding:.35rem .6rem;text-align:left;vertical-align:top}
+a{color:#0b57d0}
+ul.task-list,ul:has(> li > input[type=checkbox]){list-style:none;padding-left:.5rem}
+@media(prefers-color-scheme:dark){html{color:#e8e8e8;background:#111}a{color:#6ea8ff}th,td{border-color:#555}}
